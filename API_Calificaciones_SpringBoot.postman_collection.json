@@ -1,0 +1,367 @@
+{
+  "info": {
+    "_postman_id": "75254644-cd25-4b7d-af06-c300522e536f",
+    "name": "API_Calificaciones_SpringBoot",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "59377933",
+    "_collection_link": "https://go.postman.co/collection/59377933-75254644-cd25-4b7d-af06-c300522e536f?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01. GET - Listar todas las calificaciones (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/calificaciones",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "calificaciones"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "02. GET - Consultar por ID (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/calificaciones/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "calificaciones",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "03. GET - Consultar registros activos (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/calificaciones/activos",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "calificaciones",
+            "activos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "04. GET - Contar total de registros (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/calificaciones/total",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "calificaciones",
+            "total"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "05. GET - Buscar por estudiante (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/calificaciones/buscar?valor=Maria",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "calificaciones",
+            "buscar"
+          ],
+          "query": [
+            {
+              "key": "valor",
+              "value": "Maria"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "06. GET - Filtrar por asignatura (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/calificaciones/filtrar?criterio=Desarrollo Web",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "calificaciones",
+            "filtrar"
+          ],
+          "query": [
+            {
+              "key": "criterio",
+              "value": "Desarrollo Web"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "07. POST - Crear calificacion (201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigoActa\": \"ACTA-2026-011\",\n  \"estudianteNombre\": \"Sofia Valentina Mora\",\n  \"asignatura\": \"Arquitectura de Software\",\n  \"periodoAcademico\": \"2026-1\",\n  \"notaParcial\": 9.0,\n  \"notaFinal\": 9.3\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/calificaciones",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "calificaciones"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "08. PUT - Actualizacion completa (200 OK)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigoActa\": \"ACTA-2026-002\",\n  \"estudianteNombre\": \"Carlos Andres Mendoza\",\n  \"asignatura\": \"Base de Datos II\",\n  \"periodoAcademico\": \"2026-1\",\n  \"notaParcial\": 7.5,\n  \"notaFinal\": 8.0,\n  \"estado\": true\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/calificaciones/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "calificaciones",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "09. PATCH - Actualizacion parcial 1 atributo (200 OK)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"observacion\": \"Aprobado con mencion honorifica\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/calificaciones/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "calificaciones",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "10. PATCH - Actualizacion parcial varios atributos (200 OK)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"notaParcial\": 9.5,\n  \"notaFinal\": 9.8\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/calificaciones/3",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "calificaciones",
+            "3"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "11. DELETE - Eliminar registro (204 No Content)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/calificaciones/11",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "calificaciones",
+            "11"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "12. GET - Error registro no encontrado (404 Not Found)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/calificaciones/999",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "calificaciones",
+            "999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "13. POST - Error codigo de acta duplicado (409 Conflict)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigoActa\": \"ACTA-2026-001\",\n  \"estudianteNombre\": \"Sofia Valentina Mora\",\n  \"asignatura\": \"Arquitectura de Software\",\n  \"periodoAcademico\": \"2026-1\",\n  \"notaParcial\": 9.0,\n  \"notaFinal\": 9.3\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/calificaciones",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "calificaciones"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "14. POST - Error validacion nota fuera de rango (400 Bad Request)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigoActa\": \"ACTA-2026-012\",\n  \"estudianteNombre\": \"Pedro Pablo Alvarez\",\n  \"asignatura\": \"Base de Datos II\",\n  \"periodoAcademico\": \"2026-1\",\n  \"notaParcial\": 8.0,\n  \"notaFinal\": 12.5\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/calificaciones",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "calificaciones"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
