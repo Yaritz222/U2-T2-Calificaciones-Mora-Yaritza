@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌸 API RESTful — Sistema de Gestión de Calificaciones 🌸
+# API RESTful — Sistema de Gestión de Calificaciones 
 ### 🎀 *Java 21 • Spring Boot 4.1.3 • Spring Data JPA • H2 Database* 🎀
 
 <p>
